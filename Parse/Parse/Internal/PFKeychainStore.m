@@ -45,6 +45,22 @@ NSString *const PFKeychainStoreDefaultService = @"com.parse.sdk";
     }
 #pragma clang diagnostic pop
 
+    // HEXAGONE FORK PATCH — see FORK_NOTES.md at the repo root.
+    // Target the data-protection keychain instead of the legacy login
+    // keychain on macOS. Legacy keychain items carry an ACL bound to the
+    // writing app's code signature, so every signature change (new release
+    // certificate, Debug vs Release builds) makes macOS show the
+    // "<App> wants to access key ... in your keychain" password prompt at
+    // launch when the SDK restores the session. The data-protection
+    // keychain scopes items to the team/access-group entitlement instead,
+    // which is stable across builds — no prompt. The flag is a no-op on
+    // iOS (always data-protection there).
+    // If you rebase this fork onto a newer parse-community release, this
+    // block MUST be re-applied or the prompt comes back.
+    if (@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)) {
+        query[(__bridge id)kSecUseDataProtectionKeychain] = (__bridge id)kCFBooleanTrue;
+    }
+
     return [query copy];
 }
 

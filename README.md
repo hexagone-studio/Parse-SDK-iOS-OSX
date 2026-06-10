@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **Hexagone fork** — patched so `PFKeychainStore` uses the macOS
+> data-protection keychain, eliminating the "wants to access key in your
+> keychain" password prompt at app launch. **Read [FORK_NOTES.md](FORK_NOTES.md)
+> before updating from upstream — the patch must be re-applied or the prompt
+> comes back.** LocaleKit depends on the `hexagone-patches` branch.
+
 ![parse-repository-header-sdk-apple](https://user-images.githubusercontent.com/5673677/198421762-993c89e8-8201-40f1-a650-c2e9dde4da82.png)
 
 <h3 align="center">iOS · iPadOS · macOS · watchOS · tvOS</h3>
